@@ -53,7 +53,7 @@ const people=[
 const puffs=['Пф-ф-ф! Є одна.','Гарно дмете. Відчувається досвід.','Димить, але за планом.','Пожежна безпека аплодує.'];
 const dark=['#4a2145','#421d3e','#381836','#2e132d','#240e24','#190919','#0d040d'];
 let out=0,puff=0,tricked=false,timer;
-function cakeSvg(p){return `<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="116" rx="98" ry="12" fill="#fff" opacity=".9"/><rect x="16" y="58" width="168" height="56" rx="8" fill="${p.base}"/><rect x="34" y="10" width="132" height="56" rx="8" fill="${p.base}"/><path d="M34 18q0-10 10-10h112q10 0 10 10v14q-8 14-16 0-9 20-18 0-8 12-16 0-8 22-17 0-8 12-16 0-9 20-17 0-8 12-16 0-8 14-16 0z" fill="${p.top}"/><path d="M16 66q0-8 8-8h152q8 0 8 8v10q-10 14-20 0-10 20-21 0-11 14-22 0-10 20-21 0-11 14-22 0-10 20-21 0-11 14-21 0-10 18-20 0-10 12-20 0z" fill="${p.top}"/></svg>`}
+function cakeSvg(p){return `<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="116" rx="98" ry="12" fill="#fff" opacity=".9"/><rect x="16" y="58" width="168" height="56" rx="8" fill="${p.base}"/><rect x="34" y="10" width="132" height="56" rx="8" fill="${p.base}"/><path d="M34 18q0-10 10-10h112q10 0 10 10v14q-8 14-16 0-9 20-18 0-8 12-16 0-8 22-17 0-8 12-16 0-9 20-17 0-8 12-16 0-8 14-16 0z" fill="${p.top}"/><path d="M16 66q0-8 8-8h152q8 0 8 8v10q-10 14-20 0-11 20-22 0-10 14-20 0-11 20-22 0-10 14-20 0-11 20-22 0-10 14-20 0-11 18-22 0z" fill="${p.top}"/></svg>`}
 function build(){
  out=0;puff=0;tricked=false;clearTimeout(timer);body.className='';body.style.background=dark[0];
  $('title').textContent='Анно, Володимире, задувайте!';
