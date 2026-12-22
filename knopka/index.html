@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Не натискай кнопку</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#12302b;color:#f6efdc;font-family:system-ui,sans-serif;touch-action:manipulation}
+#say{position:fixed;top:9vh;left:24px;right:24px;text-align:center;font-size:clamp(26px,7vw,44px);font-weight:700;line-height:1.2}
+#count{position:fixed;bottom:24px;left:0;right:0;text-align:center}
+#b{position:fixed;left:50%;top:55%;transform:translate(-50%,-50%);transition:left .22s,top .22s,width .22s,height .22s,font-size .22s;width:170px;height:170px;border:0;border-radius:50%;background:#e8452f;color:#fff;font:700 24px system-ui,sans-serif;box-shadow:0 10px 0 #97230f;cursor:pointer;user-select:none;-webkit-user-select:none}
+#b:active{box-shadow:0 3px 0 #97230f}
+#b:focus-visible{outline:4px solid #ffcf5a;outline-offset:6px}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="say" aria-live="polite">Не натискай цю кнопку</div>
+<button id="b">Ні</button>
+<div id="count"></div>
+<canvas id="c"></canvas>
+<script>
+const steps=[
+ ['Я ж просила.','Ні!'],
+ ['Це було випадково, так?','Ну ні'],
+ ['Ага. Знову випадково.','Стоп'],
+ ['Добре, я тікаю.','Бувай'],
+ ['Як ти мене знайшов?!','Ой'],
+ ['Я зменшуюсь. Мене тут нема.','.'],
+ ['Маєш гарний зір.','Гм'],
+ ['Давай домовимось: ще один раз, і все.','Останній'],
+ ['Ти ж обіцяв!','Брехун'],
+ ['Усе, здаюся. Ти переміг кнопку. Іди снідати.','Ще раз?']
+];
+const b=document.getElementById('b'),say=document.getElementById('say'),count=document.getElementById('count');
+const c=document.getElementById('c'),x=c.getContext('2d');
+let n=0,bits=[],running=false;
+function fit(){c.width=innerWidth;c.height=innerHeight}
+addEventListener('resize',fit);fit();
+function place(l,t,s){b.style.left=l;b.style.top=t;b.style.width=b.style.height=s+'px';b.style.fontSize=Math.max(12,s/7)+'px'}
+function boom(){
+ const col=['#ffcf5a','#e8452f','#f6efdc','#5fc9a8'];
+ for(let i=0;i<160;i++)bits.push({x:c.width/2,y:c.height*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*16-3,s:5+Math.random()*8,k:col[i%4]});
+ if(!running){running=true;requestAnimationFrame(draw)}
+}
+function draw(){
+ x.clearRect(0,0,c.width,c.height);
+ bits=bits.filter(p=>p.y<c.height+20);
+ for(const p of bits){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.k;x.fillRect(p.x,p.y,p.s,p.s)}
+ if(bits.length)requestAnimationFrame(draw);else running=false;
+}
+b.onclick=()=>{
+ if(n===steps.length){n=0;say.textContent='Не натискай цю кнопку';b.textContent='Ні';count.textContent='';place('50%','55%',170);return}
+ const [t,l]=steps[n++];
+ say.textContent=t;b.textContent=l;count.textContent='Натиснуто: '+n;
+ if(n===4||n===5)place(25+Math.random()*50+'%',40+Math.random()*40+'%',120);
+ else if(n===6)place('82%','84%',30);
+ else place('50%','55%',170);
+ if(n===steps.length)boom();
+};
+</script>
+</body>
+</html>
